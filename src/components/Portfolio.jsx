@@ -1,4 +1,7 @@
 import { useEffect, useRef } from 'react'
+import eddieVideo from '../assets/work/eddiemarr.mp4'
+import eddieWebm from '../assets/work/eddiemarr.webm'
+import eddiePoster from '../assets/work/eddiemarr-poster.jpg'
 import migshotVideo from '../assets/work/migshot.mp4'
 import migshotWebm from '../assets/work/migshot.webm'
 import migshotPoster from '../assets/work/migshot-poster.jpg'
@@ -18,6 +21,12 @@ import { Reveal, Scramble, prefersReducedMotion } from './Reveal.jsx'
 import { Arrow } from './Icons.jsx'
 
 const PROJECTS = [
+  {
+    label: 'Wholesale apparel · Jersey and Philly', name: 'Eddie Marr',
+    copy: 'Wholesale site for a tee brand stocked in corner stores and markets. Store owners build an order by size and see their cost and profit before they send it, in English or Spanish. Plus a Sold Here sign for the stores that carry it.',
+    url: 'https://eddiemarr.com', host: 'eddiemarr.com', video: eddieVideo, webm: eddieWebm, poster: eddiePoster,
+    alt: 'Scrolling preview of the Eddie Marr website',
+  },
   {
     label: 'Auto body shop · Philadelphia', name: 'Migshot Auto Solutions',
     copy: 'Full website, Google Business Profile, and LinkedIn setup for a local auto body shop.',
