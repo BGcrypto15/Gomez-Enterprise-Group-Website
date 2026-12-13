@@ -23,24 +23,25 @@ export default function Offer() {
     <section className="offer" id="starter">
       <div className="wrap offer-grid">
         <div className="offer-copy">
-          <span className="eyebrow">A good place to start</span>
-          <Scramble as="h2" parts={[{ t: 'Starter Bundle', hl: false }]} />
-          <div className="offer-ticket" role="note" aria-label="November only. Normally starts at $1,000.">
-            <span className="ticket-pill">November only</span>
+          <span className="eyebrow">New year bundle</span>
+          <Scramble as="h2" parts={[{ t: 'Business Bundle', hl: false }]} />
+          <div className="offer-ticket" role="note" aria-label="Through December 31. Normally starts at $1,000.">
+            <span className="ticket-pill">Through Dec 31</span>
             <span>Normally starting at <s>$1,000</s></span>
           </div>
           <div className="offer-price">
             <span className="offer-amount">$750</span>
             <span className="offer-one">One price</span>
           </div>
-          <p>Everything you need to look established online, without waiting for someday.</p>
+          <p>Starting fresh, or already in business and ready to look the part? We'll build it or rebrand it.</p>
+          <p className="offer-bonus"><strong>December bonus:</strong> a free one-hour, one-on-one AI coaching session, a $75 value. Use AI in your personal life, your career or your business.</p>
           <p className="offer-fine">Website live in as little as 24 hours after your content and photos are ready. Want us hands-on for 90 days? See the Launch Package below.</p>
           <a href="#contact" className="btn btn-light">Claim the $750 bundle <Arrow /></a>
         </div>
         <Reveal className="glow-card offer-card">
           <div ref={ref}>
             <div className="oc-head">
-              <span>Starter bundle</span>
+              <span>Business bundle</span>
               <span>{on} of {INCLUDES.length} included</span>
             </div>
             <ul className="includes">

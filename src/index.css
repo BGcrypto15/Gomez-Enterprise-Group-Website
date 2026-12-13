@@ -150,6 +150,8 @@ button.btn { font-family: var(--font-body); }
 .offer-one { font: 500 12px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
 .offer-copy p { color: var(--muted); font-size: 18px; max-width: 440px; }
 .offer-copy .offer-fine { font-size: 14px; }
+.offer-copy .offer-bonus { font-size: 15px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--line); }
+.offer-copy .offer-bonus strong { color: var(--text); }
 .offer-copy .btn { margin-top: 10px; }
 .offer-card { padding: 26px 28px; }
 .oc-head { display: flex; justify-content: space-between; font: 500 11px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }

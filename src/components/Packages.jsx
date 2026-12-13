@@ -5,7 +5,7 @@ import { GlossIcon, Arrow } from './Icons.jsx'
 const PRICE_PENDING = 'Quoted per order'
 
 const PACKAGES = [
-  { icon: 'website', name: 'Starter Bundle', tags: ['Website', 'Logo', 'QR code', 'Business plan'], price: '$750', note: 'Flat price. November only, normally from $1,000.' },
+  { icon: 'website', name: 'Business Bundle', tags: ['Website', 'Logo', 'QR code', 'Business plan'], price: '$750', note: 'Flat price through December 31, normally from $1,000. Includes a free AI coaching session.' },
   { icon: 'launch', name: 'Launch Package', tags: ['Brand identity', 'Website', 'Social setup', 'Registration guidance', '90 days hands-on'], price: 'From $1,000' },
   { icon: 'growth', name: 'Growth Advisory', tags: ['Audits', '90-day roadmap', 'Check-ins', 'Training'], price: 'From $500' },
   { icon: 'apps', name: 'Build-to-Own Systems', tags: ['Trackers', 'Automations', 'Dashboards', 'Alerts'], price: 'From $500' },
