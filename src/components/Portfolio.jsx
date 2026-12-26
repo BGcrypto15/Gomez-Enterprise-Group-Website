@@ -17,6 +17,9 @@ import slotshotPoster from '../assets/work/slotshot-poster.jpg'
 import politiVideo from '../assets/work/politiknow.mp4'
 import politiWebm from '../assets/work/politiknow.webm'
 import politiPoster from '../assets/work/politiknow-poster.jpg'
+import mapVideo from '../assets/work/maphire.mp4'
+import mapWebm from '../assets/work/maphire.webm'
+import mapPoster from '../assets/work/maphire-poster.jpg'
 import cardVideo from '../assets/work/cardwatch.mp4'
 import cardWebm from '../assets/work/cardwatch.webm'
 import cardPoster from '../assets/work/cardwatch-poster.jpg'
@@ -60,6 +63,12 @@ const PROJECTS = [
     url: 'https://politiknow.app', host: 'politiknow.app', video: politiVideo, webm: politiWebm, poster: politiPoster,
     alt: 'Scrolling preview of the Politi-Know website',
   },
+  {
+    label: 'Local jobs · Web app', name: 'MapHire',
+    copy: 'Local gigs and part-time jobs on a map. People browse nearby work as pins, and anyone can post work for free.',
+    url: 'https://map-hire.com', host: 'map-hire.com', video: mapVideo, webm: mapWebm, poster: mapPoster,
+    alt: 'Preview of MapHire: finding nearby jobs on the map, opening a job, and searching',
+  },
 ]
 
 function ClipVideo({ src, webm, poster, label }) {
@@ -79,33 +88,6 @@ function ClipVideo({ src, webm, poster, label }) {
       <source src={src} type="video/mp4" />
       <source src={webm} type="video/webm" />
     </video>
-  )
-}
-
-function MapArt() {
-  const pins = [[22, 34], [41, 58], [58, 28], [70, 52], [34, 74], [82, 70]]
-  return (
-    <div className="map-art" role="img" aria-label="Illustration of job pins on a map">
-      <svg viewBox="0 0 100 62" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="pinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="var(--a2)" /><stop offset="1" stopColor="var(--a3)" /></linearGradient>
-        </defs>
-        <g stroke="currentColor" strokeWidth="0.25" opacity="0.22" fill="none">
-          {[8, 18, 28, 38, 48, 58].map((y) => (<path key={'h' + y} d={`M0 ${y}H100`} />))}
-          {[10, 24, 38, 52, 66, 80, 94].map((x) => (<path key={'v' + x} d={`M${x} 0V62`} />))}
-          <path d="M0 50C22 44 36 20 62 22S92 10 100 6" strokeWidth="0.9" opacity="0.7" />
-          <path d="M14 62C26 44 44 40 54 34" strokeWidth="0.6" opacity="0.6" />
-        </g>
-        {pins.map(([x, y], i) => (
-          <g key={i} transform={`translate(${x} ${y * 0.62})`} className="map-pin" style={{ animationDelay: `${i * 0.5}s` }}>
-            <circle r="3.6" fill="var(--a2)" opacity="0.18" />
-            <path d="M0 0C-2.6-3.6-3.4-5.2-3.4-6.8a3.4 3.4 0 0 1 6.8 0C3.4-5.2 2.6-3.6 0 0Z" fill="url(#pinG)" />
-            <circle cy="-6.8" r="1.2" fill="#0A0B0A" />
-          </g>
-        ))}
-      </svg>
-      <span className="map-chip">Post work</span>
-    </div>
   )
 }
 
@@ -154,17 +136,6 @@ export default function Portfolio() {
               )}
             </Reveal>
           ))}
-          <Reveal className="work-item glow-card">
-            <div className="work-text">
-              <span className="eyebrow">Local jobs &middot; Web app</span>
-              <h3>MapHire</h3>
-              <p>Local gigs and part-time jobs on a map. People browse nearby work as pins, and anyone can post work for free.</p>
-              <a href="https://map-hire.com" target="_blank" rel="noopener noreferrer" className="visit">
-                Visit project <Arrow />
-              </a>
-            </div>
-            <MapArt />
-          </Reveal>
           <Reveal className="work-item flip glow-card">
             <div className="work-text">
               <span className="eyebrow">Inventory alerts &middot; Custom software</span>

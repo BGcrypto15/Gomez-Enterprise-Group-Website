@@ -212,11 +212,6 @@ button.btn { font-family: var(--font-body); }
 .b-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--a2); } .b-bar i:nth-child(2) { background: var(--a1); } .b-bar i:nth-child(3) { background: var(--a3); }
 .b-bar span { margin-left: 10px; font: 500 12px var(--font-mono); color: var(--muted); }
 .browser img, .browser video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; background: #0C0C10; }
-.map-art { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(70% 90% at 70% 30%, var(--grad-soft), transparent 70%), #0C0D0C; aspect-ratio: 16 / 9.4; color: var(--text); }
-.map-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.map-pin { animation: pinFloat 3.4s ease-in-out infinite; transform-box: fill-box; }
-@keyframes pinFloat { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
-.map-chip { position: absolute; right: 16px; bottom: 16px; padding: 9px 16px; border-radius: 999px; background: var(--btn-bg); color: var(--btn-ink); font: 600 13px var(--font-body); }
 .phone-stage { display: flex; justify-content: center; padding: 8px 0; border-radius: 14px; background: radial-gradient(70% 80% at 50% 40%, var(--grad-soft), transparent 75%); }
 .phone-frame { width: min(100%, 300px); border-radius: 30px; padding: 7px; background: #1B1F1D; border: 1px solid var(--line); box-shadow: 0 0 0 1.5px var(--a1), 0 0 40px -8px var(--glow-2), 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
 .phone-frame video { display: block; width: 100%; aspect-ratio: 640 / 848; object-fit: cover; border-radius: 23px; background: #0A0B0A; }
