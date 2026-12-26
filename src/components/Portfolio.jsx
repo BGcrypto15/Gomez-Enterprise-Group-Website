@@ -41,7 +41,7 @@ const PROJECTS = [
   },
   {
     label: 'Personal brand · Powerlifting', name: 'The Natty King',
-    copy: 'Website, photo gallery, and booking form for a world champion powerlifter, plus a content and outreach plan.',
+    copy: 'Full brand rebuild with a logo redesign for a world champion powerlifter, plus a website, photo gallery, booking form, and a content and outreach plan.',
     url: 'https://thedavebrown.website', host: 'thedavebrown.website', video: nattyVideo, webm: nattyWebm, poster: nattyPoster,
     alt: 'Scrolling preview of The Natty King website',
   },
