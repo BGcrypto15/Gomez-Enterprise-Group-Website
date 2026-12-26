@@ -26,6 +26,7 @@ import cardPoster from '../assets/work/cardwatch-poster.jpg'
 import { Reveal, Scramble, prefersReducedMotion } from './Reveal.jsx'
 import { Arrow } from './Icons.jsx'
 
+// Add a client review to any project with: review: { quote, name, role }
 const PROJECTS = [
   {
     label: 'Wholesale apparel · Jersey and Philly', name: 'Eddie Marr',
@@ -44,6 +45,10 @@ const PROJECTS = [
     copy: 'Full brand rebuild with a logo redesign for a world champion powerlifter, plus a website, photo gallery, booking form, and a content and outreach plan.',
     url: 'https://thedavebrown.website', host: 'thedavebrown.website', video: nattyVideo, webm: nattyWebm, poster: nattyPoster,
     alt: 'Scrolling preview of The Natty King website',
+    review: {
+      quote: 'I really enjoyed working with you. What stood out to me was how much care you put into understanding what I wanted, even when I was still figuring out how to explain it. You made it easy for me to share my ideas and give feedback, and I felt like you cared about the finished product as much as I did. I’m proud of what we ended up with, and I’d feel good about recommending you to anyone who needs help bringing an idea for their business to life.',
+      name: 'Dave Brown', role: 'The Natty King',
+    },
   },
   {
     label: 'Ad display software · Willow Grove', name: 'The Estate Guy',
@@ -133,6 +138,12 @@ export default function Portfolio() {
                   <div className="b-bar"><i /><i /><i /><span>{p.host}</span></div>
                   <ClipVideo src={p.video} webm={p.webm} poster={p.poster} label={p.alt} />
                 </div>
+              )}
+              {p.review && (
+                <figure className="work-review">
+                  <blockquote><p>{p.review.quote}</p></blockquote>
+                  <figcaption><strong>{p.review.name}</strong><span>{p.review.role}</span></figcaption>
+                </figure>
               )}
             </Reveal>
           ))}
