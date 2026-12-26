@@ -8,6 +8,9 @@ import migshotPoster from '../assets/work/migshot-poster.jpg'
 import nattyVideo from '../assets/work/natty.mp4'
 import nattyWebm from '../assets/work/natty.webm'
 import nattyPoster from '../assets/work/natty-poster.jpg'
+import estateVideo from '../assets/work/estateguy.mp4'
+import estateWebm from '../assets/work/estateguy.webm'
+import estatePoster from '../assets/work/estateguy-poster.jpg'
 import slotshotVideo from '../assets/work/slotshot.mp4'
 import slotshotWebm from '../assets/work/slotshot.webm'
 import slotshotPoster from '../assets/work/slotshot-poster.jpg'
@@ -38,6 +41,12 @@ const PROJECTS = [
     copy: 'Website, photo gallery, and booking form for a world champion powerlifter, plus a content and outreach plan.',
     url: 'https://thedavebrown.website', host: 'thedavebrown.website', video: nattyVideo, webm: nattyWebm, poster: nattyPoster,
     alt: 'Scrolling preview of The Natty King website',
+  },
+  {
+    label: 'Ad display software · Willow Grove', name: 'The Estate Guy',
+    copy: 'Custom ad display software for the lobby of an estate buyout and cleanout company. One portrait screen rotates their own promos, current auctions, and ad spots for local businesses, each with a QR code to scan.',
+    kiosk: true, video: estateVideo, webm: estateWebm, poster: estatePoster,
+    alt: 'Preview of The Estate Guy lobby ad display rotating promos and ads',
   },
   {
     label: 'Custom software · Sweepstakes', name: 'SlotShot.live',
@@ -125,14 +134,24 @@ export default function Portfolio() {
                 <span className="eyebrow">{p.label}</span>
                 <h3>{p.name}</h3>
                 <p>{p.copy}</p>
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="visit">
-                  Visit project <Arrow />
-                </a>
+                {p.url && (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="visit">
+                    Visit project <Arrow />
+                  </a>
+                )}
               </div>
-              <div className="browser">
-                <div className="b-bar"><i /><i /><i /><span>{p.host}</span></div>
-                <ClipVideo src={p.video} webm={p.webm} poster={p.poster} label={p.alt} />
-              </div>
+              {p.kiosk ? (
+                <div className="phone-stage">
+                  <div className="kiosk-frame">
+                    <ClipVideo src={p.video} webm={p.webm} poster={p.poster} label={p.alt} />
+                  </div>
+                </div>
+              ) : (
+                <div className="browser">
+                  <div className="b-bar"><i /><i /><i /><span>{p.host}</span></div>
+                  <ClipVideo src={p.video} webm={p.webm} poster={p.poster} label={p.alt} />
+                </div>
+              )}
             </Reveal>
           ))}
           <Reveal className="work-item glow-card">
