@@ -163,6 +163,11 @@ button.btn { font-family: var(--font-body); }
 .inc-check path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.4s ease 0.12s; }
 .includes li.is-on .inc-check { background: var(--grad); border-color: transparent; box-shadow: 0 0 20px -2px var(--glow-1); transform: scale(1); }
 .includes li.is-on .inc-check path { stroke-dashoffset: 0; }
+.offer-solo { display: grid; grid-template-columns: 1fr auto auto; gap: 20px 40px; align-items: center; margin-top: 48px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.offer-solo h3 { margin: 0 0 6px; font-size: clamp(22px, 2.6vw, 28px); }
+.offer-solo p { margin: 0; color: var(--muted); max-width: 520px; }
+.solo-price { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
+.solo-price .amt { font: 800 clamp(40px, 5vw, 56px)/1 var(--font-display); letter-spacing: -0.04em; }
 .offer-referral { margin: 40px 0 0; text-align: center; color: var(--muted); }
 .offer-referral strong { color: var(--text); }
 
@@ -319,6 +324,7 @@ button.btn { font-family: var(--font-body); }
   .work-list { gap: 16px; } .work-item, .work-item.flip { padding: 18px; gap: 18px; }
   .story-copy { margin: 28px 0 20px; }
   .faq-item summary { padding: 18px 36px 18px 0; } .faq-item p { padding-bottom: 18px; }
+  .offer-solo { grid-template-columns: 1fr; gap: 16px; margin-top: 32px; padding: 26px 0; } .offer-solo .btn { justify-self: start; }
   .offer-referral { margin-top: 24px; }
   .brand-name { font-size: 15px; }
   .tab-card { padding: 24px; } .tc-top { gap: 14px; } .tc-top .gloss { width: 56px !important; height: 56px !important; }

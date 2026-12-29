@@ -1,20 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { BOOKING_ENABLED, CALENDLY_URL } from '../booking.js'
 import { Scramble } from './Reveal.jsx'
 import { Arrow } from './Icons.jsx'
+import { BUNDLE, WEBSITE_ONLY, onInterest } from '../interest.js'
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mdenpyrv'
 
 const INITIAL_FORM = {
   name: '',
   email: '',
-  interest: 'Business Bundle ($750)',
+  interest: BUNDLE,
   message: '',
 }
 
 export default function Contact() {
   const [status, setStatus] = useState('idle') // idle | sending | success | error
   const [form, setForm] = useState(INITIAL_FORM)
+
+  useEffect(() => onInterest((interest) => setForm((f) => ({ ...f, interest }))), [])
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -109,7 +112,8 @@ export default function Contact() {
           <div>
             <label htmlFor="interest">What are you interested in?</label>
             <select id="interest" name="interest" value={form.interest} onChange={handleChange}>
-              <option>Business Bundle ($750)</option>
+              <option>{BUNDLE}</option>
+              <option>{WEBSITE_ONLY}</option>
               <option>Launch Package</option>
               <option>Growth Advisory</option>
               <option>Build-to-Own Systems</option>
