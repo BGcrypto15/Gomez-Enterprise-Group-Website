@@ -72,7 +72,9 @@ export function Scramble({ as: Tag = 'h2', parts, className = '', rise = false }
 
 export function CountUp({ to, prefix = '', suffix = '', duration = 1400 }) {
   const [ref, seen] = useInView({ threshold: 0.5 })
-  const [val, setVal] = useState(prefersReducedMotion() ? to : 0)
+  // Starts at the real number so the built page says it, then drops to 0 to count up.
+  const [val, setVal] = useState(to)
+  useEffect(() => { if (!prefersReducedMotion()) setVal(0) }, [])
   useEffect(() => {
     if (!seen || prefersReducedMotion()) { if (seen) setVal(to); return }
     const start = performance.now()

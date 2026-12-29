@@ -62,7 +62,6 @@ const SERVICES = [
 
 export default function Services() {
   const [active, setActive] = useState('launch')
-  const current = SERVICES.find((s) => s.id === active)
 
   return (
     <section className="services" id="services">
@@ -76,7 +75,9 @@ export default function Services() {
           {SERVICES.map((s) => (
             <button
               key={s.id}
+              id={`tab-${s.id}`}
               role="tab"
+              aria-controls={`panel-${s.id}`}
               aria-selected={active === s.id}
               className={`tab-btn ${active === s.id ? 'active' : ''}`}
               onClick={() => setActive(s.id)}
@@ -86,33 +87,43 @@ export default function Services() {
           ))}
         </div>
 
-        <div className="tab-card glow-card" role="tabpanel" key={current.id}>
-          <div className="tc-top">
-            <GlossIcon name={current.icon} size={72} />
-            <div>
-              <span className="price-tag">{current.price}</span>
-              <h3>{current.label}</h3>
+        {/* Every service stays in the page so crawlers can read all four, not only the open tab. */}
+        {SERVICES.map((current) => (
+          <div
+            className="tab-card glow-card"
+            role="tabpanel"
+            id={`panel-${current.id}`}
+            aria-labelledby={`tab-${current.id}`}
+            hidden={active !== current.id}
+            key={current.id}
+          >
+            <div className="tc-top">
+              <GlossIcon name={current.icon} size={72} />
+              <div>
+                <span className="price-tag">{current.price}</span>
+                <h3>{current.label}</h3>
+              </div>
             </div>
+            <p className="hook">{current.hook}</p>
+            <p className="impact">{current.impact}</p>
+            <ul className="chip-list">
+              {current.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            {Array.isArray(current.example) ? (
+              <div className="example">
+                <strong>The type of work</strong>
+                <ul className="example-list">
+                  {current.example.map((ex) => (<li key={ex}>{ex}</li>))}
+                </ul>
+                {current.exampleClose && <p className="example-close">{current.exampleClose}</p>}
+              </div>
+            ) : (
+              <p className="example"><strong>The type of work</strong> {current.example}</p>
+            )}
           </div>
-          <p className="hook">{current.hook}</p>
-          <p className="impact">{current.impact}</p>
-          <ul className="chip-list">
-            {current.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          {Array.isArray(current.example) ? (
-            <div className="example">
-              <strong>The type of work</strong>
-              <ul className="example-list">
-                {current.example.map((ex) => (<li key={ex}>{ex}</li>))}
-              </ul>
-              {current.exampleClose && <p className="example-close">{current.exampleClose}</p>}
-            </div>
-          ) : (
-            <p className="example"><strong>The type of work</strong> {current.example}</p>
-          )}
-        </div>
+        ))}
       </div>
     </section>
   )

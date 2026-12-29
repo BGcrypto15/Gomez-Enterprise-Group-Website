@@ -11,7 +11,9 @@ const INCLUDES = [
 
 export default function Offer() {
   const [ref, seen] = useInView({ threshold: 0.4 })
-  const [on, setOn] = useState(0)
+  // Starts complete so the built page lists everything as included, then resets to animate in.
+  const [on, setOn] = useState(INCLUDES.length)
+  useEffect(() => setOn(0), [])
 
   useEffect(() => {
     if (!seen) return
